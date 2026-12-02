@@ -1,0 +1,4 @@
+metric,label,comparison,n_paired_targets,mean_a,mean_b,mean_difference_a_minus_b,median_difference_a_minus_b,mean_relative_change_pct,a_lower_count,b_lower_count,a_better_count,b_better_count,ties
+distance_m,Distance (m),Adaptive vs Enhanced,100,22.38,23.28,-0.9,0.0,-0.40701022151141997,14,10,,,76
+distance_m,Distance (m),Adaptive vs Normal,100,22.38,22.48,-0.1,0.0,10.915550917477114,42,47,,,11
+distance_m,Distance (m),Enhanced vs Normal,100,23.28,22.48,0.8,0.0,16.24342075175272,42,47,,,11

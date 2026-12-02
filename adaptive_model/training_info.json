@@ -1,0 +1,261 @@
+{
+  "source_dataset": "adaptive_training_dataset_pareto.csv",
+  "dataset_shape": [
+    3000,
+    45
+  ],
+  "total_scenarios": 500,
+  "feature_columns": [
+    "bot_row",
+    "bot_col",
+    "target_row",
+    "target_col",
+    "distance_to_target_cells",
+    "distance_to_target_m",
+    "cong_scale",
+    "congestion_mean_current",
+    "congestion_min_current",
+    "route_mean_clearance_current",
+    "route_min_clearance_current"
+  ],
+  "expected_feature_columns_original": [
+    "scenario_type",
+    "bot_row",
+    "bot_col",
+    "target_row",
+    "target_col",
+    "distance_to_target_cells",
+    "distance_to_target_m",
+    "moving_robot_count",
+    "cong_scale",
+    "congestion_mean_current",
+    "congestion_max_current",
+    "congestion_min_current",
+    "route_mean_clearance_current",
+    "route_min_clearance_current"
+  ],
+  "dropped_constant_features": [
+    "scenario_type",
+    "moving_robot_count",
+    "congestion_max_current"
+  ],
+  "target_columns": [
+    "alpha",
+    "beta",
+    "gamma",
+    "delta",
+    "epsilon",
+    "zeta"
+  ],
+  "random_seed": 42,
+  "model_type": "HistGradientBoostingRegressor",
+  "preprocessing": "ColumnTransformer passthrough (numeric only)",
+  "split": {
+    "train_scenarios": 349,
+    "val_scenarios": 75,
+    "test_scenarios": 76,
+    "train_rows": 2094,
+    "val_rows": 450,
+    "test_rows": 456,
+    "leakage_check": "PASSED"
+  },
+  "metrics_raw": {
+    "train": {
+      "MAE": 0.08012321561944918,
+      "RMSE": 0.10441077720772109
+    },
+    "val": {
+      "MAE": 0.11986956507924196,
+      "RMSE": 0.15484630336019362
+    },
+    "test": {
+      "MAE": 0.12166979784230009,
+      "RMSE": 0.1567994228003782
+    }
+  },
+  "metrics_raw_per_coefficient": {
+    "train": {
+      "alpha": {
+        "MAE": 0.07924397738511951,
+        "RMSE": 0.10183068747728533
+      },
+      "beta": {
+        "MAE": 0.07869787292294285,
+        "RMSE": 0.1020017955602661
+      },
+      "gamma": {
+        "MAE": 0.09608334679365056,
+        "RMSE": 0.12099805595106516
+      },
+      "delta": {
+        "MAE": 0.09519787272071792,
+        "RMSE": 0.11880231542608316
+      },
+      "epsilon": {
+        "MAE": 0.06517755239396879,
+        "RMSE": 0.08899795007285267
+      },
+      "zeta": {
+        "MAE": 0.06633867150029571,
+        "RMSE": 0.08922248798033851
+      }
+    },
+    "val": {
+      "alpha": {
+        "MAE": 0.11903319725249724,
+        "RMSE": 0.14974479409136904
+      },
+      "beta": {
+        "MAE": 0.11494264904170473,
+        "RMSE": 0.14924215239468955
+      },
+      "gamma": {
+        "MAE": 0.1473996212530479,
+        "RMSE": 0.18496140354947857
+      },
+      "delta": {
+        "MAE": 0.1388437543695124,
+        "RMSE": 0.17027645432928804
+      },
+      "epsilon": {
+        "MAE": 0.0967638567101013,
+        "RMSE": 0.13176183167195096
+      },
+      "zeta": {
+        "MAE": 0.10223431184858824,
+        "RMSE": 0.13638757490893993
+      }
+    },
+    "test": {
+      "alpha": {
+        "MAE": 0.11644878819373329,
+        "RMSE": 0.14872170176950184
+      },
+      "beta": {
+        "MAE": 0.12466675090455802,
+        "RMSE": 0.15732641084920287
+      },
+      "gamma": {
+        "MAE": 0.14471800859947492,
+        "RMSE": 0.1800595033302167
+      },
+      "delta": {
+        "MAE": 0.1430229298797502,
+        "RMSE": 0.18035770938248927
+      },
+      "epsilon": {
+        "MAE": 0.09824042029171157,
+        "RMSE": 0.13276118959111868
+      },
+      "zeta": {
+        "MAE": 0.10292188918457207,
+        "RMSE": 0.13442748335221505
+      }
+    }
+  },
+  "metrics_normalized": {
+    "train": {
+      "MAE": 0.07998779172790128,
+      "RMSE": 0.10415064415970635
+    },
+    "val": {
+      "MAE": 0.11955635534486446,
+      "RMSE": 0.15425972188975154
+    },
+    "test": {
+      "MAE": 0.12169353578590758,
+      "RMSE": 0.15641538491282572
+    }
+  },
+  "metrics_normalized_per_coefficient": {
+    "train": {
+      "alpha": {
+        "MAE": 0.07906525855096116,
+        "RMSE": 0.10145591102008686
+      },
+      "beta": {
+        "MAE": 0.07860488468467902,
+        "RMSE": 0.10181366700958847
+      },
+      "gamma": {
+        "MAE": 0.09590172181919401,
+        "RMSE": 0.12055613185313147
+      },
+      "delta": {
+        "MAE": 0.0951700139337036,
+        "RMSE": 0.11861515277250047
+      },
+      "epsilon": {
+        "MAE": 0.06518541669633202,
+        "RMSE": 0.08912357128602828
+      },
+      "zeta": {
+        "MAE": 0.065999454682538,
+        "RMSE": 0.08876074047137339
+      }
+    },
+    "val": {
+      "alpha": {
+        "MAE": 0.11847847185794033,
+        "RMSE": 0.14906621367463682
+      },
+      "beta": {
+        "MAE": 0.11342273217296284,
+        "RMSE": 0.14761808330281434
+      },
+      "gamma": {
+        "MAE": 0.14714893231236623,
+        "RMSE": 0.18439309653261313
+      },
+      "delta": {
+        "MAE": 0.1387551936066219,
+        "RMSE": 0.16962692953764938
+      },
+      "epsilon": {
+        "MAE": 0.09678308620733785,
+        "RMSE": 0.13161807969187378
+      },
+      "zeta": {
+        "MAE": 0.10274971591195751,
+        "RMSE": 0.13662762543753437
+      }
+    },
+    "test": {
+      "alpha": {
+        "MAE": 0.11678990177584331,
+        "RMSE": 0.14825643764450727
+      },
+      "beta": {
+        "MAE": 0.12395321013188929,
+        "RMSE": 0.1564523820476008
+      },
+      "gamma": {
+        "MAE": 0.1451433554821478,
+        "RMSE": 0.1800031153943569
+      },
+      "delta": {
+        "MAE": 0.14299002133445246,
+        "RMSE": 0.1796549747633095
+      },
+      "epsilon": {
+        "MAE": 0.09839472211485899,
+        "RMSE": 0.13255141266141796
+      },
+      "zeta": {
+        "MAE": 0.10289000387625338,
+        "RMSE": 0.13450058797544115
+      }
+    }
+  },
+  "normalized_sum_check": {
+    "min": 0.9999999999999997,
+    "max": 1.0000000000000004,
+    "mean": 1.0
+  },
+  "postprocessing": "clip negative to 0, then normalize to sum to 1",
+  "model_files": {
+    "model": "adaptive_hist_gradient_boosting_model.joblib",
+    "preprocessor": "adaptive_preprocessor.joblib",
+    "bundle": "adaptive_kruskal_model_bundle.joblib"
+  }
+}

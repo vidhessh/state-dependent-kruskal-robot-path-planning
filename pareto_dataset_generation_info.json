@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "simulator": "warehouse2.py",
+  "n_scenarios": 500,
+  "states_per_scenario": 6,
+  "candidate_count_requested": 50,
+  "actual_candidate_simulations": 153000,
+  "decision_states": 3000,
+  "pareto_efficient_candidates": 106849,
+  "enhanced_pareto_states": 2191,
+  "selected_beats_enhanced_states": 532,
+  "methodology": {
+    "label_source": "actual candidate simulation outcomes",
+    "fixed_weighted_objective_for_labels": false,
+    "pareto_objectives": [
+      "distance_m",
+      "energy",
+      "travel_time_s",
+      "mean_congestion",
+      "conflicts",
+      "wait_steps",
+      "deadlocks",
+      "turns",
+      "local_repairs",
+      "hard_blocked_cells"
+    ],
+    "dominance": "minimize all objectives; no weighted aggregation",
+    "representative_selection": "normalized Euclidean distance to per-state ideal point among Pareto-efficient candidates",
+    "enhanced_baseline_coefficients": [
+      0.3,
+      0.15,
+      0.2,
+      0.2,
+      0.05,
+      0.1
+    ]
+  },
+  "outputs": [
+    "/Users/vidhesshjayakumar/Desktop/maths/candidate_evaluations_pareto.csv",
+    "/Users/vidhesshjayakumar/Desktop/maths/adaptive_training_dataset_pareto.csv"
+  ],
+  "runtime_seconds": 7749.280357375001
+}

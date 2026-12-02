@@ -1,5 +1,6 @@
 numpy
 pandas
-scikit-learn
-joblib
 matplotlib
+joblib
+# the saved model files were written with scikit-learn 1.6.1; other versions may fail to unpickle
+scikit-learn==1.6.1

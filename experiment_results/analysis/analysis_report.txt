@@ -1,0 +1,47 @@
+WAREHOUSE NORMAL / ENHANCED / ADAPTIVE EXPERIMENT REPORT
+========================================================================
+CSV rows: 300
+Unique targets: 100
+Complete targets (all 3 methods): 0
+Methods present: Adaptive, Enhanced, Normal
+Seeds present: [42]
+
+AGGREGATE MEANS
+------------------------------------------------------------------------
+Distance (m): Normal: 22.4800 | Enhanced: 23.2800 | Adaptive: 22.3800
+Energy: Enhanced: 27.0473 | Adaptive: 25.6345
+Travel time (s): Enhanced: 54.0982 | Adaptive: 52.5546
+Composite cost W*: Enhanced: 11.0756 | Adaptive: 12.7520
+Turns: Enhanced: 5.9500 | Adaptive: 5.0200
+Mean congestion: Enhanced: 0.2155 | Adaptive: 0.2276
+Conflicts: Enhanced: 0.3500 | Adaptive: 0.2100
+Wait steps: Enhanced: 0.0600 | Adaptive: 0.0300
+Deadlocks: Enhanced: 0.0000 | Adaptive: 0.0000
+Accepted path switches: Enhanced: 1.8700 | Adaptive: 1.7600
+Rejected switches: Enhanced: 7.2000 | Adaptive: 6.8800
+Local repairs: Enhanced: 0.0100 | Adaptive: 0.0100
+Mean MST build time (ms): Enhanced: 0.6375 | Adaptive: 0.6349
+Mean local update time (ms): Enhanced: 0.0031 | Adaptive: 0.0030
+Mean edges re-evaluated: Enhanced: 3.1800 | Adaptive: 3.2200
+Hard-blocked cells: Enhanced: 1.0000 | Adaptive: 1.0000
+
+ADAPTIVE vs ENHANCED — PAIRED TARGET SUMMARY
+------------------------------------------------------------------------
+Distance (m): mean difference=-0.9000, relative change=-0.41%, paired targets=100, ties=76
+
+MINIMUM-METRIC COUNTS BY TARGET
+------------------------------------------------------------------------
+No complete three-method targets available.
+
+ADAPTIVE COEFFICIENTS
+------------------------------------------------------------------------
+alpha: mean=0.1651, std=0.0449, min=0.0762, max=0.2728, n=100
+beta: mean=0.1499, std=0.0513, min=0.0077, max=0.2626, n=100
+gamma: mean=0.2212, std=0.0605, min=0.0774, max=0.4099, n=100
+delta: mean=0.2081, std=0.0650, min=0.0598, max=0.3842, n=100
+epsilon: mean=0.1257, std=0.0507, min=0.0378, max=0.2904, n=100
+zeta: mean=0.1299, std=0.0436, min=0.0370, max=0.2450, n=100
+
+Interpretation note
+------------------------------------------------------------------------
+These are descriptive statistics from the recorded simulations. A lower mean is shown for cost-like metrics, but no method is assigned an overall score or ranking. Inspect the individual metrics and paired target results when drawing thesis conclusions.

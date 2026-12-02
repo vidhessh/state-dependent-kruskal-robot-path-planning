@@ -1,0 +1,198 @@
+============================================================
+DATASET INSPECTION
+============================================================
+Dataset shape: (3000, 45)
+Unique scenarios: 500
+NaN values found: 0
+Infinite values found: 0
+Coefficient sum range: [1.0000000000, 1.0000000000]
+
+Coefficient statistics (ground-truth, Pareto-selected):
+             mean       std       min       max
+alpha    0.165487  0.139768  0.000025  0.805428
+beta     0.156346  0.142949  0.000060  0.795156
+gamma    0.212623  0.173678  0.000019  0.895722
+delta    0.204966  0.169361  0.000002  0.824278
+epsilon  0.125897  0.134957  0.000007  0.860755
+zeta     0.134681  0.128591  0.000106  0.847771
+
+============================================================
+CONSTANT FEATURE CHECK
+============================================================
+CONSTANT: 'scenario_type' has only one unique value: ['normal']
+variable: 'bot_row' has 24 unique values
+variable: 'bot_col' has 40 unique values
+variable: 'target_row' has 24 unique values
+variable: 'target_col' has 40 unique values
+variable: 'distance_to_target_cells' has 47 unique values
+variable: 'distance_to_target_m' has 47 unique values
+CONSTANT: 'moving_robot_count' has only one unique value: [5.0]
+variable: 'cong_scale' has 25 unique values
+variable: 'congestion_mean_current' has 25 unique values
+CONSTANT: 'congestion_max_current' has only one unique value: [1.0]
+variable: 'congestion_min_current' has 25 unique values
+variable: 'route_mean_clearance_current' has 252 unique values
+variable: 'route_min_clearance_current' has 4 unique values
+
+Removed constant feature(s) from model input: ['scenario_type', 'moving_robot_count', 'congestion_max_current']
+(Documented removal -- these provide zero variance and no predictive signal.)
+
+Final feature list used for modeling (11 features):
+['bot_row', 'bot_col', 'target_row', 'target_col', 'distance_to_target_cells', 'distance_to_target_m', 'cong_scale', 'congestion_mean_current', 'congestion_min_current', 'route_mean_clearance_current', 'route_min_clearance_current']
+
+============================================================
+SCENARIO-LEVEL SPLIT
+============================================================
+Total scenarios: 500
+Training scenarios: 349 (2094 rows)
+Validation scenarios: 75 (450 rows)
+Test scenarios: 76 (456 rows)
+train ∩ val: empty
+train ∩ test: empty
+val ∩ test: empty
+Scenario leakage check: PASSED
+
+============================================================
+MODEL
+============================================================
+Model: HistGradientBoostingRegressor (one per coefficient)
+Preprocessing: ColumnTransformer (passthrough, numeric features only)
+Random seed: 42
+
+============================================================
+EVALUATION -- RAW PREDICTIONS
+============================================================
+
+[TRAIN] Overall -- MAE: 0.080123  RMSE: 0.104411
+  alpha    MAE: 0.079244  RMSE: 0.101831
+  beta     MAE: 0.078698  RMSE: 0.102002
+  gamma    MAE: 0.096083  RMSE: 0.120998
+  delta    MAE: 0.095198  RMSE: 0.118802
+  epsilon  MAE: 0.065178  RMSE: 0.088998
+  zeta     MAE: 0.066339  RMSE: 0.089222
+
+[VAL] Overall -- MAE: 0.119870  RMSE: 0.154846
+  alpha    MAE: 0.119033  RMSE: 0.149745
+  beta     MAE: 0.114943  RMSE: 0.149242
+  gamma    MAE: 0.147400  RMSE: 0.184961
+  delta    MAE: 0.138844  RMSE: 0.170276
+  epsilon  MAE: 0.096764  RMSE: 0.131762
+  zeta     MAE: 0.102234  RMSE: 0.136388
+
+[TEST] Overall -- MAE: 0.121670  RMSE: 0.156799
+  alpha    MAE: 0.116449  RMSE: 0.148722
+  beta     MAE: 0.124667  RMSE: 0.157326
+  gamma    MAE: 0.144718  RMSE: 0.180060
+  delta    MAE: 0.143023  RMSE: 0.180358
+  epsilon  MAE: 0.098240  RMSE: 0.132761
+  zeta     MAE: 0.102922  RMSE: 0.134427
+
+============================================================
+EVALUATION -- NORMALIZED PREDICTIONS (clip negatives, sum-to-1)
+============================================================
+
+[TRAIN] Overall -- MAE: 0.079988  RMSE: 0.104151
+  alpha    MAE: 0.079065  RMSE: 0.101456
+  beta     MAE: 0.078605  RMSE: 0.101814
+  gamma    MAE: 0.095902  RMSE: 0.120556
+  delta    MAE: 0.095170  RMSE: 0.118615
+  epsilon  MAE: 0.065185  RMSE: 0.089124
+  zeta     MAE: 0.065999  RMSE: 0.088761
+
+[VAL] Overall -- MAE: 0.119556  RMSE: 0.154260
+  alpha    MAE: 0.118478  RMSE: 0.149066
+  beta     MAE: 0.113423  RMSE: 0.147618
+  gamma    MAE: 0.147149  RMSE: 0.184393
+  delta    MAE: 0.138755  RMSE: 0.169627
+  epsilon  MAE: 0.096783  RMSE: 0.131618
+  zeta     MAE: 0.102750  RMSE: 0.136628
+
+[TEST] Overall -- MAE: 0.121694  RMSE: 0.156415
+  alpha    MAE: 0.116790  RMSE: 0.148256
+  beta     MAE: 0.123953  RMSE: 0.156452
+  gamma    MAE: 0.145143  RMSE: 0.180003
+  delta    MAE: 0.142990  RMSE: 0.179655
+  epsilon  MAE: 0.098395  RMSE: 0.132551
+  zeta     MAE: 0.102890  RMSE: 0.134501
+
+============================================================
+NORMALIZED PREDICTION SUM CHECK (all splits combined)
+============================================================
+Coefficient sum min:  1.0000000000
+Coefficient sum max:  1.0000000000
+Coefficient sum mean: 1.0000000000
+
+============================================================
+MODEL SAVED SUCCESSFULLY
+============================================================
+Model dir: /Users/vidhesshjayakumar/Desktop/maths/adaptive_model
+  adaptive_hist_gradient_boosting_model.joblib
+  adaptive_preprocessor.joblib
+  adaptive_kruskal_model_bundle.joblib
+  training_info.json
+  train_pareto.csv (2094 rows)
+  validation_pareto.csv (450 rows)
+  test_pareto.csv (456 rows)
+
+============================================================
+ADAPTIVE KRUSKAL MODEL TRAINING
+============================================================
+
+DATASET
+Dataset file: adaptive_training_dataset_pareto.csv
+Total rows: 3000
+Total scenarios: 500
+Features: ['bot_row', 'bot_col', 'target_row', 'target_col', 'distance_to_target_cells', 'distance_to_target_m', 'cong_scale', 'congestion_mean_current', 'congestion_min_current', 'route_mean_clearance_current', 'route_min_clearance_current']
+Targets: ['alpha', 'beta', 'gamma', 'delta', 'epsilon', 'zeta']
+
+TARGET COEFFICIENT STATISTICS
+             mean       std       min       max
+alpha    0.165487  0.139768  0.000025  0.805428
+beta     0.156346  0.142949  0.000060  0.795156
+gamma    0.212623  0.173678  0.000019  0.895722
+delta    0.204966  0.169361  0.000002  0.824278
+epsilon  0.125897  0.134957  0.000007  0.860755
+zeta     0.134681  0.128591  0.000106  0.847771
+
+SCENARIO-LEVEL SPLIT
+Training scenarios: 349
+Validation scenarios: 75
+Test scenarios: 76
+Training rows: 2094
+Validation rows: 450
+Test rows: 456
+Scenario leakage check: PASSED
+
+MODEL
+Model: HistGradientBoostingRegressor (one per coefficient)
+Preprocessing: ColumnTransformer passthrough (numeric only)
+Random seed: 42
+
+TRAINING RESULTS (normalized predictions)
+MAE: 0.079988
+RMSE: 0.104151
+
+VALIDATION RESULTS (normalized predictions)
+MAE: 0.119556
+RMSE: 0.154260
+
+TEST RESULTS (normalized predictions)
+MAE: 0.121694
+RMSE: 0.156415
+
+PER-COEFFICIENT TEST PERFORMANCE (normalized predictions)
+alpha: MAE=0.116790  RMSE=0.148256
+beta: MAE=0.123953  RMSE=0.156452
+gamma: MAE=0.145143  RMSE=0.180003
+delta: MAE=0.142990  RMSE=0.179655
+epsilon: MAE=0.098395  RMSE=0.132551
+zeta: MAE=0.102890  RMSE=0.134501
+
+NORMALIZED PREDICTION CHECK
+Coefficient sum min: 1.0000000000
+Coefficient sum max: 1.0000000000
+Coefficient sum mean: 1.0000000000
+
+MODEL SAVED SUCCESSFULLY
+Directory: /Users/vidhesshjayakumar/Desktop/maths/adaptive_model
+============================================================
